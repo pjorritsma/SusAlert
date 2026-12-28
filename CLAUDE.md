@@ -10,13 +10,32 @@ It is based on [SusAlert by Raphire](https://github.com/Raphire/SusAlert) (git r
 
 ## Running
 
-There is no build step, package manager, linter or test suite. It is plain HTML/JS/CSS using global scripts, hosted on GitHub Pages at `https://pjorritsma.github.io/SusAlert/`.
+There is no build step or linter, and only the tests use a package manager. It is plain HTML/JS/CSS using global scripts, hosted on GitHub Pages at `https://pjorritsma.github.io/SusAlert/`.
 
 - To run it, serve the repo root over HTTP (`python -m http.server 8000`) and open `index.html` in the Alt1 browser. In a normal browser the page stops at "Alt1 is not found".
 - `index.html?test` works in a normal browser without Alt1. The `~` button starts and stops an encounter to check the countdown. Paste a game screenshot (Ctrl+V) to check the screen readers: it shows the time on the boss timer and how many chat messages were read, logs the text to the console and updates the statue indicators if those are enabled.
 - `node --check scripts/script.js`: syntax check.
 - Set `localStorage.susDebug` to any non-empty value to show the debug (`~`) button and enable verbose chat logging. This also works inside Alt1.
 - The Alt1 libraries (`A1lib`, `Chatbox`, `OCR`, `Buffs`, `Bosstimer`) and `runeappslib.js` (which provides `elid`) load from CDNs. The Alt1 libraries are pinned to one version in `index.html`, `runeappslib.js` can't be pinned.
+
+## Tests
+
+```
+cd tests
+npm install
+npm test
+```
+
+They need Node 22 or later and Edge or Chrome (`BROWSER_PATH` for another place), and take about a minute. A failed check is printed as `FAIL`, the checks after it still run. `node <file>` runs one file and shows every check.
+
+- `lib/chat.js` draws chat windows with the letters of the app and gives them to `chatreader.js`, without a browser. `notosans.json` has letters drawn from the font file, so the reader is not only tested with its own shapes.
+- `lib/browser.js` opens the real app with a fake `window.alt1` that shows a screen made by the test.
+- Images of the Alt1 repository and the lines of Gorvek on the wiki are downloaded to `tests/downloads` at the first run. They are made by others, don't commit them.
+- `app-*.test.js` run in the browser, the others in Node. `gorvek.test.js` cuts two functions out of `script.js` by the text around them, so it has to change with those comments.
+
+The tests only use drawn screens. They can't show whether the reader still works after a game update, that needs a real screenshot.
+
+Pushing to `main` is live for all users, so run the tests before it.
 
 ## Architecture
 
@@ -82,8 +101,8 @@ Existing users have saved values, so the ready handler in `script.js` migrates l
 
 ### Look
 
-`css/style.css` styles all three pages, the colours are variables at the top. The heights in it add up to the window sizes in the app configs for each combination of compact mode, statue indicator and plan row, so changing one means checking all of them. Attacks are shown with `showAttack`, in the colours of `attackColors` in `script.js`, all other text in that box with `message`. Avoid recent CSS, as the browser in Alt1 can be older. The images in `docs/` are screenshots of the pages.
+`css/style.css` styles all three pages, the colours are variables at the top. The heights in it add up to the minimum window sizes in the app configs for each combination of compact mode, statue indicator and plan row, `app-window.test.js` checks all of them. Attacks are shown with `showAttack`, in the colours of `attackColors` in `script.js`, all other text in that box with `message`. Avoid recent CSS, as the browser in Alt1 can be older. The images in `docs/` are screenshots of the pages.
 
 ### App configs
 
-There are four `appconfig*.json` files, one per combination of compact mode and statue indicator, differing only in window dimensions. `updateUISize` selects one via `A1lib.identifyApp`. `scaleUI` zooms the page to fit larger windows, its base sizes must equal the default sizes in these files. Apply any other metadata change to all four.
+There are four `appconfig*.json` files, one per combination of compact mode and statue indicator, differing only in window dimensions. `updateUISize` selects one via `A1lib.identifyApp`. `scaleUI` zooms the page to fit larger windows, its base sizes must equal the minimum sizes in these files. Apply any other metadata change to all four.

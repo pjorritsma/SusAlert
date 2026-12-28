@@ -2,5 +2,6 @@
 .vscode
 node_modules/
 package-lock.json
+tests/downloads/
 assets/Thumbs.db
 assets/statues/Thumbs.db

@@ -191,6 +191,14 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/index.html?test` in any browser, without Alt1 or RuneScape. Press `~` to start a fight, or paste a screenshot of the game to see what the app reads. [CLAUDE.md](CLAUDE.md) describes how the code is organised.
 
+The tests need [Node.js](https://nodejs.org) 22 or later and Edge or Chrome:
+
+```
+cd tests
+npm install
+npm test
+```
+
 ## Credits
 
 - Based on [SusAlert](https://github.com/Raphire/SusAlert) by [Raphire](https://github.com/Raphire)
