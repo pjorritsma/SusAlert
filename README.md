@@ -8,7 +8,7 @@
 
 It counts down to every attack, tells you what to do next, and shows the state of the statues, the carcasses and your Crystal Mask.
 
-[**Install**](#install) · [**Before you start**](#before-you-start) · [**How to use it**](#how-to-use-it) · [**Settings**](#settings) · [**Problems?**](#something-not-working)
+[**Install**](#install) · [**Before you start**](#before-you-start) · [**How to use it**](#how-to-use-it) · [**Settings**](#settings) · [**Problems?**](#something-not-working) · [**☕ Ko-fi**](https://ko-fi.com/pjotter)
 
 <img src="docs/overview.png" alt="SusAlert during a fight: the countdown to the next attack, your next step and the state of the four statues" width="340">
 
@@ -198,6 +198,10 @@ cd tests
 npm install
 npm test
 ```
+
+## Support
+
+SusAlert is free. Do you like it and want to give something back? You can [buy me a coffee on Ko-fi](https://ko-fi.com/pjotter) ☕
 
 ## Credits
 
