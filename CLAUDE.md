@@ -105,4 +105,4 @@ Existing users have saved values, so the ready handler in `script.js` migrates l
 
 ### App configs
 
-There are four `appconfig*.json` files, one per combination of compact mode and statue indicator, differing only in window dimensions. `updateUISize` selects one via `A1lib.identifyApp`. `scaleUI` zooms the page to fit larger windows, its base sizes must equal the minimum sizes in these files. Apply any other metadata change to all four.
+There are four `appconfig*.json` files, one per combination of compact mode and statue indicator, differing only in window dimensions. `updateUISize` selects one via `A1lib.identifyApp`. `scaleUI` zooms the page to fit larger windows, its base sizes must equal the default and minimum sizes in these files. Apply any other metadata change to all four.

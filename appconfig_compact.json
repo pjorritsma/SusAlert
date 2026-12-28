@@ -5,7 +5,7 @@
     "configUrl": "./appconfig.json",
     "iconUrl": "./assets/icon.png",
     "defaultWidth": 283,
-    "defaultHeight": 149,
+    "defaultHeight": 110,
     "minWidth":283,
     "minHeight":110,
     "requestHandlers": [],

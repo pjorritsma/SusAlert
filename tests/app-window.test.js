@@ -13,6 +13,8 @@ async function testSizes(browser) {
     ["_statues_compact", true, true]]) {
     const config = JSON.parse(source("appconfig" + name + ".json"));
 
+    check(`appconfig${name}: opens without empty space`, config.defaultHeight == config.minHeight, [config.defaultHeight, config.minHeight]);
+
     for (const group of [0, 4]) {
       const height = config.minHeight + (group ? planHeight : 0);
 
