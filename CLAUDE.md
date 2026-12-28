@@ -80,6 +80,10 @@ Defaults are duplicated between the two scripts, keep them equal.
 
 Existing users have saved values, so the ready handler in `script.js` migrates legacy keys and values. Do the same when changing what a stored value means.
 
+### Look
+
+`css/style.css` styles all three pages, the colours are variables at the top. The heights in it add up to the window sizes in the app configs for each combination of compact mode, statue indicator and plan row, so changing one means checking all of them. Attacks are shown with `showAttack`, in the colours of `attackColors` in `script.js`, all other text in that box with `message`. Avoid recent CSS, as the browser in Alt1 can be older. The images in `docs/` are screenshots of the pages.
+
 ### App configs
 
 There are four `appconfig*.json` files, one per combination of compact mode and statue indicator, differing only in window dimensions. `updateUISize` selects one via `A1lib.identifyApp`. `scaleUI` zooms the page to fit larger windows, its base sizes must equal the default sizes in these files. Apply any other metadata change to all four.

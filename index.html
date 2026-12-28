@@ -1,16 +1,13 @@
+<!DOCTYPE html>
 <html>
   
 <head>
   <title>SusAlert v2</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css' integrity='sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T' crossorigin='anonymous'>
   <script src="scripts/jquery-3.4.1.slim.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
-  <link rel="stylesheet" type="text/css" href="https://runeapps.org/nis/nis.css" />
   <link rel="stylesheet" type="text/css" href="css/style.css">
 
   <script type="text/javascript" src="https://runeapps.org/runeappslib.js"></script>
-  <link rel="stylesheet" type="text/css" href="https://runeapps.org/runeappslib.css">
   <script src="https://www.unpkg.com/alt1@0.1.3/dist/base/index.js"></script>
   <script src="https://www.unpkg.com/alt1@0.1.3/dist/ocr/index.js"></script>
   <script src="https://www.unpkg.com/alt1@0.1.3/dist/chatbox/index.js"></script>
@@ -18,85 +15,53 @@
   <script src="https://www.unpkg.com/alt1@0.1.3/dist/bosstimer/index.js"></script>
 </head>
 
-<body class="nis body" id="body">
-  <div class="container">
-    <!-- Update Modal -->
-    <div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="resizeModal" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-body text-center">
-            <b>Important Notice</b><br/>
-            Interface transparency can cause issues with the statue indicator, to fix this please set interface transparency to 0%. 
-            (This can be found under <b>Settings > Interfaces > Appearance</b>)<br/>
-            <button type="button" class="btn btn-sm btn-primary mt-2" data-dismiss="modal">Don't show again</button>
-          </div>
-        </div>
+<body>
+  <div class="app" id="body">
+    <!-- Timer, Crystal Mask and menu buttons -->
+    <div class="header">
+      <div class="clock panel">
+        <div id="minusButton" title="Reduces timer by 1 second" class="icon-button">-</div>
+        <div id="timerBox">00:00</div>
+        <div id="plusButton" title="Increases timer by 1 second" class="icon-button">+</div>
       </div>
-    </div>
-
-    <!-- Resize Modal -->
-    <div class="modal fade" id="resizeModal" tabindex="-1" role="dialog" aria-labelledby="resizeModal" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-body text-center">
-            Please manually resize this window up/down<br/>
-            <button type="button" class="btn btn-sm btn-primary mt-2" data-dismiss="modal">Close</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Timer & +/- Buttons -->
-    <div class="row">
-      <div class="col">
-        <div id="timerBox" class="nistext float-left h6">00:00</div>
-        <div id="minusButton" title="Reduces timer by 1 second" type="button" class="nissmallimagebutton menubutton">-</div>
-        <div id="plusButton" title="Increases timer by 1 second" type="button" class="nissmallimagebutton menubutton">+</div>
-      </div>
-    </div>
-
-    <!-- Menu Buttons -->
-    <div class="row">
-      <div class="col">
-        <div id="settingsButton" title="Settings" type="button" class="nissmallimagebutton menubutton float-right" onclick='window.open("settings.html", "_blank", "height=720, width=400, status=yes, toolbar=no, menubar=no, location=no,addressbar=no");'></div>
-        <div id="infoButton" title="Information" type="button" class="nissmallimagebutton menubutton float-right" onclick='window.open("info.html", "_blank", "height=485, width=430, status=yes, toolbar=no, menubar=no, location=no,addressbar=no");'></div>
-        <div id="debugButton" title="Debug" type="button" class="nissmallimagebutton menubutton float-right d-none">~</div>
-        <img id="cMaskImage" src="./assets/crystalmask.png" title="Crystal Mask is active: You are protected from Croesus' attacks" class="d-none"></img>
-      </div>
+      <img id="cMaskImage" src="./assets/crystalmask.png" title="Crystal Mask is active: You are protected from Croesus' attacks" class="d-none">
+      <div class="space"></div>
+      <div id="debugButton" title="Debug" class="icon-button d-none">~</div>
+      <div id="infoButton" title="Information" class="icon-button" onclick='window.open("info.html", "_blank", "height=430, width=420, status=yes, toolbar=no, menubar=no, location=no,addressbar=no");'><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.600"/><path d="M8 9.500h6V19h2.500v2.500h-9V19H10v-7H8z"/></svg></div>
+      <div id="settingsButton" title="Settings" class="icon-button" onclick='window.open("settings.html", "_blank", "height=720, width=400, status=yes, toolbar=no, menubar=no, location=no,addressbar=no");'><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.900 2 .85 2.500-1.600 2.800 2.800-1.600 2.500.85 2L24 12v0l-2.850 2.550-.85 2 1.600 2.500-2.800 2.800-2.500-1.600-2 .85L14 24h-4l-.6-2.900-2-.85-2.500 1.600-2.800-2.800 1.600-2.500-.85-2L0 12l2.850-2.550.85-2-1.600-2.500 2.800-2.800 2.500 1.600 2-.85zM12 8.500a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400z"/></svg></div>
     </div>
 
     <!-- Upcoming Attacks Textbox -->
-    <div class="row">
-      <div id="upcomingBox" class="nistext"></div>
-    </div>
+    <div id="upcomingBox" class="panel"></div>
 
     <!-- Incoming Attacks Textbox -->
-    <div class="row">
-      <div id="incomingBox" class="nistext font-weight-bold h5">Loading...</div>
-      <div id="recalButton" title="Syncs the bosstimer (Keybind: alt + 1)" type="button" class="nisbutton menubutton d-none">Click when fungus dies</div>
+    <div class="incoming panel">
+      <div id="incomingBox">Loading...</div>
+      <div id="countdownBar"></div>
+      <div id="recalButton" title="Syncs the bosstimer (Keybind: alt + 1)" class="d-none">Click when fungus dies</div>
     </div>
 
     <!-- Next step for the selected group size -->
-    <div id="planRow" class="row d-none">
-      <div id="planPreviousButton" title="Previous step" type="button" class="nissmallimagebutton menubutton">&lt;</div>
-      <div id="planBox" class="nistext" title="Your next step, changes when Gorvek says that it's done"></div>
-      <div id="planNextButton" title="Next step" type="button" class="nissmallimagebutton menubutton">&gt;</div>
+    <div id="planRow" class="panel d-none">
+      <div id="planPreviousButton" title="Previous step" class="icon-button">&lt;</div>
+      <div id="planBox" title="Your next step, changes when Gorvek says that it's done"></div>
+      <div id="planNextButton" title="Next step" class="icon-button">&gt;</div>
     </div>
 
-    <!-- Statue Indicator -->
+    <!-- Statue Indicator, north is at the top -->
     <div id="statuesBox" class="d-none">
-      <div class="row"><div class="col text-center statue-compass-title">North</div></div>
-      <div class="row">
-        <div class="quadrant"><img id="VendiStatue" title="Vendi's Statue (Hunter)" src="assets/statues/Vendi - algae-calcified.png" class="statue-size left-statues top-statues"><div id="VendiCarcass" class="carcass"></div></div>
-        <div class="quadrant"><img id="OphalmiStatue" title="Ophalmi's Statue (Fishing)" src="assets/statues/Ophalmi - calcified-timber.png" class="statue-size top-statues" ><div id="OphalmiCarcass" class="carcass"></div></div>
-        <div class="quadrant"><img id="SanaStatue" title="Sana's Statue (Woodcutting)" src="assets/statues/Sana - spores-algae.png" class="statue-size left-statues"><div id="SanaCarcass" class="carcass"></div></div>
-        <div class="quadrant"><img id="TaggaStatue" title="Tagga's Statue (Mining)" src="assets/statues/Tagga - timber-spores.png" class="statue-size"><div id="TaggaCarcass" class="carcass"></div></div>
-      </div>
-
-      <div id="hrStatueDivider" class="hr statueDivider">
-        <div id="vrStatueDivider" class="vr statueDivider"></div>
-      </div>
+      <div class="quadrant panel"><img id="VendiStatue" title="Vendi's Statue (Hunter)" src="assets/statues/Vendi - algae-calcified.png"><div id="VendiCarcass" class="carcass" data-corner="north-west"></div></div>
+      <div class="quadrant panel"><img id="OphalmiStatue" title="Ophalmi's Statue (Fishing)" src="assets/statues/Ophalmi - calcified-timber.png"><div id="OphalmiCarcass" class="carcass" data-corner="north-east"></div></div>
+      <div class="quadrant panel"><img id="SanaStatue" title="Sana's Statue (Woodcutting)" src="assets/statues/Sana - spores-algae.png"><div id="SanaCarcass" class="carcass" data-corner="south-west"></div></div>
+      <div class="quadrant panel"><img id="TaggaStatue" title="Tagga's Statue (Mining)" src="assets/statues/Tagga - timber-spores.png"><div id="TaggaCarcass" class="carcass" data-corner="south-east"></div></div>
     </div>
+  </div>
+
+  <!-- Shown when the window needs another size -->
+  <div id="resizeMessage" class="d-none">
+    <div>Please resize this window, so everything fits</div>
+    <button id="resizeCloseButton" class="button">OK</button>
+  </div>
 </body>
 
 <script src="scripts/utility.js"></script>

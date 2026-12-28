@@ -89,11 +89,24 @@ const carcasses = {
 // Timers that hide the poison warning of a carcass after a while
 let carcassTimers = {};
 
-// Dictionary containing the countdown message colors, corresponding to time remaining in seconds
+// Dictionary containing the colors of the attacks, used by countdown style 0
+const attackColors = {
+  "Red bomb": "#ff6b5e",
+  "Fairy ring": "#d59bff",
+  "Slimes": "#ffa23e",
+  "Yellow bomb": "#ffd84a",
+  "Stun": "#ff8fa8",
+  "Sticky fungi": "#e2b27a",
+  "Green bomb": "#7ee05e",
+  "Blue bomb": "#63b8ff",
+  "Sticky + energy fungi": "#5fe3c0"
+}
+
+// Dictionary containing the countdown message colors of the other styles, corresponding to time remaining in seconds
 let countdownColors = {
-  0: { 5: "white", 4: "white", 3: "white", 2: "white", 1: "white", 0: "white" },
   1: { 5: "white", 4: "white", 3: "white", 2: "yellow", 1: "orange", 0: "red" },
-  2: { 5: "white", 4: "white", 3: "red", 2: "orange", 1: "yellow", 0: "limegreen" }
+  2: { 5: "white", 4: "white", 3: "red", 2: "orange", 1: "yellow", 0: "limegreen" },
+  3: { 5: "white", 4: "white", 3: "white", 2: "white", 1: "white", 0: "white" }
 }
 
 // Dictionary containing the alert sounds and their volume
@@ -770,21 +783,18 @@ function calculateTimeAndUpdateUI() {
 function updateAttacksUI(incomingAttack, upcomingAttack, timeLeft) {
   // Check whether there is an incoming attack, and update UI & tooltip accordingly
   if (incomingAttack != 0) {
-    var color = countdownColors[styleSetting][timeLeft];
+    const name = attacks[incomingAttack][0];
+    const color = styleSetting == 0 ? attackColors[name] : countdownColors[styleSetting][timeLeft];
+
+    showAttack(name, color, timeLeft);
 
     if (timeLeft > 0) {
       if (countdownSoundSetting != 0 && timeLeft < 4 && countdownSoundSetting != 69) {
         countdownSound.play();
       }
-
-      message("Incoming attack in " + timeLeft + ": \n" + attacks[incomingAttack][0], "incomingBox", color);
     }
-    else {
-      message("Incoming attack: \n" + attacks[incomingAttack][0], "incomingBox", color);
-
-      if (countdownSoundSetting != 0) {
-        countdownFinishSound.play();
-      }
+    else if (countdownSoundSetting != 0) {
+      countdownFinishSound.play();
     }
 
     if (overlaySetting != 0 && overlaySetting != 2) {
@@ -982,43 +992,16 @@ function updateUISize(showModal=false) {
     extendedModeSetting = parseInt(localStorage.susExtendedMode);
   }
 
-  if (compactModeSetting === 0 && extendedModeSetting === 0) {
-    hideUpcomingbox();
+  const isCompact = compactModeSetting === 0, hasStatues = extendedModeSetting === 0;
 
-    showStatueIndicator();
+  updateLayout(isCompact, hasStatues);
 
-    compactStatueIndicator();
-
-    A1lib.identifyApp("appconfig_statues_compact.json");
-  }
-  else if (compactModeSetting === 0) {
-    hideUpcomingbox();
-
-    hideStatueIndicator();
-
-    A1lib.identifyApp("appconfig_compact.json");
-  }
-  else if (extendedModeSetting === 0) {
-    showUpcomingbox();
-
-    showStatueIndicator();
-    
-    uncompactStatueIndicator();
-
-    A1lib.identifyApp("appconfig_statues.json");
-  }
-  else {
-    showUpcomingbox();
-
-    hideStatueIndicator();
-
-    A1lib.identifyApp("appconfig.json");
-  }
+  A1lib.identifyApp("appconfig" + (hasStatues ? "_statues" : "") + (isCompact ? "_compact" : "") + ".json");
 
   scaleUI();
 
   if (showModal) {
-    $('#resizeModal').modal('show');
+    elid("resizeMessage").classList.remove("d-none");
 
     console.log("UI mode settings changed to: " + compactModeSetting + " (compact mode), and " + extendedModeSetting + " (statue indicator)");
   }
@@ -1133,7 +1116,7 @@ function updateGroupSetting(showModal=false) {
 
   // The plan needs a larger window
   if (showModal && (oldGroup == 0) != (groupSetting == 0)) {
-    $('#resizeModal').modal('show');
+    elid("resizeMessage").classList.remove("d-none");
   }
 
   console.log("Group settings changed to: " + groupSetting + " (size), " + startCornerSetting + " (start corner), and " + roleSetting + " (role)");
@@ -1149,6 +1132,10 @@ $('document').ready(function() {
       debugStart = false;
       stopEncounter();
     }
+  });
+
+  $("#resizeCloseButton").click(function () {
+    elid("resizeMessage").classList.add("d-none");
   });
 
   $("#recalButton").click(function () {

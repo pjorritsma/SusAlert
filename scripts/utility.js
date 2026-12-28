@@ -14,11 +14,25 @@ function showSelectedChat(chat) {
 }
 
 // Updates the text inside element
-function message(str,elementId="incomingBox",color="white") {
+function message(str,elementId="incomingBox",color="") {
   if (elid(elementId).innerHTML != str) {
     elid(elementId).innerHTML = str;
     elid(elementId).style.color = color;
+
+    if (elementId == "incomingBox") {
+      elid(elementId).className = "";
+      elid("countdownBar").style.width = "0";
+    }
   }
+}
+
+// Shows an incoming attack, with a bar that runs out until the attack is there
+function showAttack(name, color, timeLeft) {
+  message((timeLeft > 0 ? "Incoming attack in " + timeLeft : "Incoming attack") + ": \n" + name, "incomingBox", color);
+
+  elid("incomingBox").className = "attack" + (name.length > 18 ? " long" : "");
+  elid("countdownBar").style.width = Math.max(0, timeLeft - 1) / 4 * 100 + "%";
+  elid("countdownBar").style.background = color;
 }
 
 // Updates the text in the tooltip
@@ -50,7 +64,7 @@ function showOverlay(group, str, color, time, line = 0) {
     limegreen: [50, 205, 50]
   };
 
-  const [r, g, b] = colors[color] || colors.white;
+  const [r, g, b] = color.startsWith("#") ? [1, 3, 5].map(i => parseInt(color.substr(i, 2), 16)) : colors[color] || colors.white;
   const x = window.alt1 ? Math.round(alt1.rsWidth / 2) : 0;
   const y = window.alt1 ? Math.round(alt1.rsHeight * 0.3) + line * 45 : 0;
 
@@ -84,22 +98,11 @@ function getChatReader() {
   return chatReader;
 }
 
-function showUpcomingbox() {
-  elid("upcomingBox").classList.remove("d-none");
-  elid("upcomingBox").classList.add("d-block");
-  elid("recalButton").classList.remove("compactMode");
-}
-
-function hideUpcomingbox() {
-  elid("upcomingBox").classList.add("d-none");
-  elid("upcomingBox").classList.remove("d-block");
-  elid("recalButton").classList.add("compactMode");
-}
-
-function showStatueIndicator() {
-  elid("statuesBox").classList.remove("d-none");
-  elid("statuesBox").classList.add("d-block");
-
+// Shows only the parts of the window that are enabled
+function updateLayout(isCompact, hasStatues) {
+  document.body.classList.toggle("compact", isCompact);
+  elid("upcomingBox").classList.toggle("d-none", isCompact);
+  elid("statuesBox").classList.toggle("d-none", !hasStatues);
 }
 
 // Shows the state of a statue: complete, built or nothing
@@ -128,29 +131,6 @@ function resetCarcasses() {
   for (const name in carcasses) {
     setCarcass(name);
   }
-}
-
-function hideStatueIndicator() {
-  elid("statuesBox").classList.add("d-none");
-  elid("statuesBox").classList.remove("d-block");
-}
-
-function compactStatueIndicator() {
-  elid("hrStatueDivider").classList.add("compactMode");
-  elid("vrStatueDivider").classList.add("compactMode");
-  elid("VendiStatue").classList.add("compactMode");
-  elid("OphalmiStatue").classList.add("compactMode");
-  elid("SanaStatue").classList.add("compactMode");
-  elid("TaggaStatue").classList.add("compactMode");
-}
-
-function uncompactStatueIndicator() {
-  elid("hrStatueDivider").classList.remove("compactMode");
-  elid("vrStatueDivider").classList.remove("compactMode");
-  elid("VendiStatue").classList.remove("compactMode");
-  elid("OphalmiStatue").classList.remove("compactMode");
-  elid("SanaStatue").classList.remove("compactMode");
-  elid("TaggaStatue").classList.remove("compactMode");
 }
 
 function hideCrystalMaskIndicator() {

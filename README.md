@@ -111,7 +111,8 @@ Click the cog in the top right corner. Hover over a setting for an explanation.
 | **Group Size** | Shows your next step |
 | **Cursor Tooltip** | Shows the attack, the counter move or both at your cursor |
 | **On-screen Warning** | What is shown on top of the game: attacks, Crystal Mask, both or everything |
-| **Countdown Text Style** | Colours and sound of the countdown |
+| **Countdown Color** | Each attack its own colour, colours that change with the time left, or white |
+| **Countdown Sound** | A sound for the last seconds of the countdown |
 | **Compact Mode** | A smaller window |
 | **Statue Indicator** | The statues and carcasses |
 | **Crystal Mask Indicator** | The coloured border and the sound when it is gone |
