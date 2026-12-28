@@ -192,7 +192,7 @@ Then open `http://localhost:8000/index.html?test` in any browser, without Alt1 o
 
 ## Credits
 
-- Based on [SusAlert](https://github.com/Raphire/SusAlert) by [Raphire](https://github.com/Raphire). Like the original? [Buy Raphire a coffee](https://ko-fi.com/raphire)
+- Based on [SusAlert](https://github.com/Raphire/SusAlert) by [Raphire](https://github.com/Raphire)
 - Chat detection by [ZeroGwafa](https://github.com/ZeroGwafa)
 - Built with the [Alt1 Toolkit](https://github.com/skillbert/alt1) libraries by Skillbert
 - Strategies from the [RuneScape Wiki](https://runescape.wiki/w/Croesus/Strategies)
