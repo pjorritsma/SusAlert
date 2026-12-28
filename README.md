@@ -164,6 +164,8 @@ Use `<` and `>` to go to the right one. The steps don't influence anything else.
 
 **Still stuck?** [Open an issue](https://github.com/pjorritsma/SusAlert/issues) and say what you expected and what happened. A screenshot of the whole game at its original size helps a lot. Issues are public, so close or cover private chat first.
 
+**Questions or feedback?** Send me a DM on Discord: `.pjotter` (with the dot).
+
 ## What is new compared to the original
 
 <details>
