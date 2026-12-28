@@ -70,6 +70,29 @@
   overflow-y:hidden;
 }
 
+#planRow {
+  flex-wrap: nowrap;
+  align-items: center;
+  height: 38px;
+  margin-left: -8px;
+  margin-right: -8px;
+  margin-bottom: 5px;
+  background: rgba(0,0,0,0.5);
+  outline: 1px solid gray;
+}
+
+#planBox {
+  flex: 1;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+#planPreviousButton,
+#planNextButton {
+  flex: none;
+}
+
 #debugButton{
   margin-top:8px;
   margin-right:5px;
@@ -160,6 +183,12 @@
     z-index: 1;
 }
 
+#statuesBox {
+  position: relative;
+  width: 249px;
+  margin: 0 auto;
+}
+
 .statue-size {
   width: 125px;
   height: 100px;
@@ -177,6 +206,34 @@
 .statue-size.left-statues {
   margin-right: 10px;
   margin-left: 5px;
+}
+
+.quadrant {
+  position: relative;
+}
+
+.carcass {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  right: 0;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: bold;
+  background: rgba(0,0,0,0.6);
+}
+
+.carcass.cleared {
+  color: limegreen;
+}
+
+.carcass.poison {
+  color: white;
+  background: #b00000;
+}
+
+.carcass.check {
+  color: orange;
 }
 
 .statue-compass-title {
@@ -219,13 +276,13 @@
 
 .hr.statueDivider {
   position: absolute;
-  width: 88%;
-  top: 251px;
+  width: 100%;
+  top: 114px;
   border-top: 1px solid gray;
 }
 
 .hr.statueDivider.compactMode {
-  top: 202px !important;
+  top: 103px !important;
 }
 
 .vr.statueDivider {

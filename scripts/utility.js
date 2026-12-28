@@ -25,6 +25,11 @@ function message(str,elementId="incomingBox",color="white") {
 function updateTooltip(str = "") {
   currentTooltip = str;
 
+  // There is no tooltip outside Alt1
+  if (!window.alt1) {
+    return;
+  }
+
   if (currentTooltip != "") {
     if (!alt1.setTooltip(" " + currentTooltip)) {
       console.log("Error: No tooltip permission");
@@ -33,6 +38,39 @@ function updateTooltip(str = "") {
   else {
     alt1.clearTooltip();
   }
+}
+
+// Shows a text on top of the game. A new text replaces the previous one of the same group
+function showOverlay(group, str, color, time, line = 0) {
+  const colors = {
+    white: [255, 255, 255],
+    yellow: [255, 255, 0],
+    orange: [255, 165, 0],
+    red: [255, 0, 0],
+    limegreen: [50, 205, 50]
+  };
+
+  const [r, g, b] = colors[color] || colors.white;
+  const x = window.alt1 ? Math.round(alt1.rsWidth / 2) : 0;
+  const y = window.alt1 ? Math.round(alt1.rsHeight * 0.3) + line * 45 : 0;
+
+  try {
+    alt1.overLaySetGroup(group);
+
+    // Freezing prevents flickering between clearing and drawing
+    alt1.overLayFreezeGroup(group);
+    alt1.overLayClearGroup(group);
+    alt1.overLayTextEx(str, A1lib.mixColor(r, g, b), 28, x, y, time, "", true, true);
+    alt1.overLayContinueGroup(group);
+    alt1.overLaySetGroup("");
+  } catch { }
+}
+
+// Removes the text of a group from the game
+function clearOverlay(group) {
+  try {
+    alt1.overLayClearGroup(group);
+  } catch { }
 }
 
 // Increases timer by time
@@ -62,11 +100,34 @@ function showStatueIndicator() {
   elid("statuesBox").classList.remove("d-none");
   elid("statuesBox").classList.add("d-block");
 
-  // Reset all statue indicators, in case they were disabled mid-fight.
-  $("#OphalmiStatue").attr("src", "assets/statues/Ophalmi - calcified-timber.png");
-  $("#SanaStatue").attr("src", "assets/statues/Sana - spores-algae.png");
-  $("#TaggaStatue").attr("src", "assets/statues/Tagga - timber-spores.png");
-  $("#VendiStatue").attr("src", "assets/statues/Vendi - algae-calcified.png");
+}
+
+// Shows the state of a statue: complete, built or nothing
+function setStatue(name, state = "") {
+  $("#" + name + "Statue").attr("src", "assets/statues/" + name + " - " + statues[name] + (state ? " - " + state : "") + ".png");
+}
+
+function resetStatues() {
+  for (const name in statues) {
+    setStatue(name);
+  }
+}
+
+// Shows the state of a carcass next to its statue: cleared, poison, check or nothing
+function setCarcass(name, state = "") {
+  const label = elid(carcasses[name][1] + "Carcass");
+  const texts = { cleared: name + " clear", poison: "poison " + name + "!", check: "check " + name };
+
+  clearTimeout(carcassTimers[name]);
+
+  label.innerText = texts[state] || "";
+  label.className = "carcass " + state;
+}
+
+function resetCarcasses() {
+  for (const name in carcasses) {
+    setCarcass(name);
+  }
 }
 
 function hideStatueIndicator() {

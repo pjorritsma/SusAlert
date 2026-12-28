@@ -1,15 +1,13 @@
 {
-    "appName": "SusAlert",
-    "description": "Keeps track of the croesus' attacks and gives onscreen warnings.",
+    "appName": "SusAlert v2",
+    "description": "Counts down to the attacks of Croesus and shows your next step, the statues and your Crystal Mask.",
     "appUrl": "./index.html",
     "configUrl": "./appconfig.json",
-    "iconUrl": "./assets/favicon.png",
+    "iconUrl": "./assets/icon.png",
     "defaultWidth": 283,
     "defaultHeight": 149,
     "minWidth":283,
     "minHeight":149,
-    "maxWidth":283,
-    "maxHeight":149,
     "requestHandlers": [],
     "activators": [],
     "permissions": "pixel,gamestate,overlay"

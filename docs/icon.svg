@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="w" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#7fbf3f"/><stop offset=".55" stop-color="#2f6b2c"/><stop offset="1" stop-color="#10301a"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#d9932c"/><stop offset="1" stop-color="#7d4c12"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb14a"/><stop offset=".5" stop-color="#ec6a1f"/><stop offset="1" stop-color="#b23a10"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#d8c9a0"/></linearGradient>
+<clipPath id="c"><circle cx="128" cy="128" r="100"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="126" fill="#181513"/>
+<circle cx="128" cy="128" r="118" fill="url(#r)"/>
+<circle cx="128" cy="128" r="105" fill="#181513"/>
+<circle cx="128" cy="128" r="100" fill="url(#w)"/>
+<g clip-path="url(#c)">
+<path d="M20 206 Q70 184 128 198 T236 200 V240 H20Z" fill="#10301a" opacity=".7"/>
+</g>
+<g transform="translate(-10 6)" stroke="#181513" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M88 126 Q80 176 92 198 Q128 212 164 198 Q176 176 168 126Z" fill="url(#b)"/>
+<path d="M42 130 Q44 60 128 56 Q212 60 214 130 Q172 148 128 146 Q84 148 42 130Z" fill="url(#m)"/>
+<g stroke="none" fill="#ffe3a8"><ellipse cx="92" cy="92" rx="15" ry="11" transform="rotate(-24 92 92)"/><ellipse cx="140" cy="82" rx="13" ry="9"/><ellipse cx="176" cy="112" rx="11" ry="9" transform="rotate(24 176 112)"/><ellipse cx="72" cy="120" rx="8" ry="6"/><ellipse cx="126" cy="122" rx="12" ry="8"/></g>
+<path d="M100 154 L120 163 Q117 176 107 174 Q99 170 100 154Z M156 154 L136 163 Q139 176 149 174 Q157 170 156 154Z" fill="#181513" stroke="none"/>
+<path d="M107 189 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6" fill="none" stroke-width="6"/>
+</g>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M203 30 L244 104 H162Z" fill="#181513" stroke="#181513" stroke-width="26"/>
+<path d="M203 30 L244 104 H162Z" fill="#e02b20" stroke="#f2f4f5" stroke-width="9"/>
+<path d="M203 56 V76" stroke="#f2f4f5" stroke-width="11"/><circle cx="203" cy="92" r="6.5" fill="#f2f4f5"/>
+</g>
+</svg>
