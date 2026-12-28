@@ -438,6 +438,8 @@ const GameChatReader = (function () {
       this.searched = 0;
       this.candidates = [];
       this.previous = null;
+      this.known = null; // The last lines before the chat suddenly looked different
+      this.knownReads = 0;
     }
 
     capture(img) {
@@ -539,15 +541,13 @@ const GameChatReader = (function () {
         return null;
       }
 
-      const added = this.previous ? this.countNewLines(this.previous, lines) : null;
-      const firstNew = added === null ? 0 : lines.length - added;
+      const before = (this.previous || []).concat(this.known || []);
+      const added = this.updatePrevious(lines);
       const timed = lines.some(hasTime);
-      const messages = [];
 
-      // When the newest lines are not visible, keep the previous ones. The newest lines would seem to be new afterwards
-      if (added === null || added >= 0) {
-        this.previous = lines;
-      }
+      // If the lines have nothing in common, the ones with a time are new unless they were read before
+      const isNew = (text, i) => added === null ? hasTime(text) && !before.some(old => isSameLine(old, text)) : i >= lines.length - added;
+      const messages = [];
 
       // A long message continues on the next line, which has no time
       lines.forEach((text, i) => {
@@ -559,14 +559,53 @@ const GameChatReader = (function () {
 
         if (timed && !hasTime(text) && last) {
           last.text += " " + text;
-          last.isNew = last.isNew || i >= firstNew;
+          last.isNew = last.isNew || isNew(text, i);
         }
         else {
-          messages.push({ text: text, isNew: i >= firstNew });
+          messages.push({ text: text, isNew: isNew(text, i) });
         }
       });
 
-      return messages.filter(message => all || (message.isNew && (added !== null || hasTime(message.text))));
+      return messages.filter(message => all || message.isNew);
+    }
+
+    // Remembers the lines for the next read and returns how many are new, see countNewLines
+    updatePrevious(lines) {
+      const previous = this.previous;
+
+      if (!previous) {
+        this.previous = lines;
+        return null;
+      }
+
+      let added = this.countNewLines(previous, lines);
+
+      // While a window is being resized or moved, there can be older lines at its old place. Those are not new, and neither
+      // are the lines after it that were read before
+      if (this.known) {
+        const addedToKnown = this.countNewLines(this.known, lines);
+
+        if (addedToKnown !== null && (added === null || addedToKnown < added)) {
+          added = addedToKnown;
+        }
+
+        this.knownReads--;
+
+        if ((addedToKnown !== null && addedToKnown >= 0) || this.knownReads <= 0) {
+          this.known = null;
+        }
+      }
+      else if (added === null) {
+        this.known = previous;
+        this.knownReads = 40;
+      }
+
+      // When the newest lines are not visible, keep the previous ones. The newest lines would seem to be new afterwards
+      if (added === null || added >= 0 || this.known) {
+        this.previous = lines;
+      }
+
+      return added;
     }
 
     // How many lines came in at the bottom, or null if the lines have nothing in common. It's negative if the newest lines
@@ -795,6 +834,8 @@ const GameChatReader = (function () {
             else {
               box.window.position = selected.window.position;
               box.window.previous = selected.window.previous;
+              box.window.known = selected.window.known;
+              box.window.knownReads = selected.window.knownReads;
             }
           }
         }
