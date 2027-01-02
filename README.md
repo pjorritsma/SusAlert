@@ -56,6 +56,7 @@ SusAlert can only read what is on your screen. Check these settings in the game 
 | Chat | Visible, with **game messages on** |
 | Timestamps in chat | **On** is recommended: Gameplay Settings > Chat & Social > Chat Customisation > Local timestamps in chat box |
 | Interface scaling | **100%** |
+| Display scaling of Windows | **100%**, or turned off for the game: see [Something not working?](#something-not-working) |
 | Interface transparency | **0%** is recommended |
 
 ## How to use it
@@ -128,6 +129,23 @@ Click the cog in the top right corner. Hover over a setting for an explanation.
 <summary><b>How do I get a new version?</b></summary>
 
 The app looks for a new version when it starts and every hour. When there is one, an **Update** button appears at the top, outside a fight. Press it to load the new version. The information window shows which version you have.
+</details>
+
+<details>
+<summary><b>Nothing is read, and everything in the game looks large</b></summary>
+
+SusAlert only reads the game at its normal size. There are two things that can make it bigger or smaller:
+
+- **The game:** set **Interface Scaling** to 100% in the graphics settings.
+- **Windows:** the game follows the display scaling of Windows (Settings > System > Display > Scale). With 125% there, the game is 125% too, also when Interface Scaling says 100%. To turn that off for the game only:
+  1. Close the game.
+  2. Go to `C:\ProgramData\Jagex\launcher` (a hidden folder). With Steam it is the `launcher` folder of RuneScape.
+  3. Right-click `rs2client.exe` and choose **Properties**.
+  4. On the **Compatibility** tab click **Change high DPI settings**.
+  5. Tick **Override high DPI scaling behavior**, choose **System** and click OK.
+  6. Start the game again.
+
+  Setting the scale of Windows to 100% works too. These steps come from [the maker of Alt1](https://runeapps.org/forums/viewtopic.php?id=1574).
 </details>
 
 <details>
