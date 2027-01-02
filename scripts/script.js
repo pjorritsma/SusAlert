@@ -826,9 +826,71 @@ function updateAttacksUI(incomingAttack, upcomingAttack, timeLeft) {
   }
 }
 
+// Alt1 can keep an old copy of the app for a long time, and players leave it open for days.
+// So the app looks at the start and every hour whether scripts/version.js online has a newer version
+let newVersion = "";
+
+function isNewer(version, than) {
+  const numbers = version.split(".").map(Number), old = than.split(".").map(Number);
+  const i = numbers.findIndex((number, i) => number != old[i]);
+
+  return i >= 0 && numbers[i] > old[i];
+}
+
+async function checkVersion() {
+  try {
+    const text = await (await fetch("scripts/version.js", { cache: "reload" })).text();
+    const [, version] = text.match(/appVersion = "(\d+\.\d+\.\d+)"/) || [];
+
+    if (version && isNewer(version, window.appVersion)) {
+      newVersion = version;
+      showNewVersion();
+    }
+  }
+  catch (e) {
+    console.log("Error: Can't check for a new version, " + e.message);
+  }
+}
+
+// The Update button is not there during a fight: the page loads again, so the countdown would be gone
+function showNewVersion() {
+  const button = elid("updateButton");
+
+  button.title = "Version " + newVersion + " is out, click to get it";
+  button.classList.toggle("d-none", !newVersion || !isPaused);
+}
+
+// Gets every file again before the page reloads, else the browser can still use the old ones
+async function getNewVersion() {
+  const button = elid("updateButton");
+  const files = [location.href, "info.html", "settings.html", "scripts/settings.js",
+    ...Array.from(document.querySelectorAll("script[src], link[href]"), tag => tag.src || tag.href),
+    ...performance.getEntriesByType("resource").map(entry => entry.name)]
+    .map(file => new URL(file, location.href)).filter(url => url.origin == location.origin).map(url => url.href);
+
+  button.disabled = true;
+
+  try {
+    const answers = await Promise.all([...new Set(files)].map(file => fetch(file, { cache: "reload" })));
+
+    if (answers.some(answer => !answer.ok)) {
+      throw new Error("a file is missing");
+    }
+
+    location.reload();
+  }
+  catch (e) {
+    console.log("Error: Can't get the new version, " + e.message);
+    button.textContent = "Retry";
+    button.title = "That didn't work, try again later";
+    button.disabled = false;
+  }
+}
+
 // Start of boss encounter
 function startEncounter(offset = 0) {
   isPaused = false;
+  showNewVersion();
   encounterStart = Date.now();
   startDate = encounterStart + offset;
   bossTimerStart = null;
@@ -851,6 +913,7 @@ function startEncounter(offset = 0) {
 // End of boss encounter
 function stopEncounter() {
   isPaused = true;
+  showNewVersion();
   isAttackable = false;
   chatEndDetected = false;
   recalButtonVisible = false;
@@ -1133,6 +1196,10 @@ $('document').ready(function() {
       stopEncounter();
     }
   });
+
+  $("#updateButton").click(getNewVersion);
+  checkVersion();
+  setInterval(checkVersion, 60 * 60 * 1000);
 
   $("#resizeCloseButton").click(function () {
     elid("resizeMessage").classList.add("d-none");

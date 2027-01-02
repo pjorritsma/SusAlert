@@ -30,12 +30,24 @@
     </section>
 
     <footer>
+      Version <span id="version"></span><br>
       Questions or feedback? Send a DM to <b>.pjotter</b> on Discord<br>
       <a href="https://github.com/pjorritsma/SusAlert" target="_blank">More information on GitHub</a><br>
       Based on the original <a href="https://github.com/Raphire/SusAlert" target="_blank">SusAlert</a> by Raphire<br>
       Improved by PJ0tter · <a href="https://ko-fi.com/pjotter" target="_blank">Buy me a coffee</a> ☕
     </footer>
   </div>
+
+  <script src="scripts/version.js"></script>
+  <script>
+    // The app can still be an older version than this window, because Alt1 keeps files for a while
+    try {
+      document.getElementById("version").textContent = window.opener.appVersion || window.appVersion;
+    }
+    catch (e) {
+      document.getElementById("version").textContent = window.appVersion;
+    }
+  </script>
 </body>
 
 </html>

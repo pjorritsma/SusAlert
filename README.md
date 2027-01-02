@@ -125,6 +125,12 @@ Click the cog in the top right corner. Hover over a setting for an explanation.
 ## Something not working?
 
 <details>
+<summary><b>How do I get a new version?</b></summary>
+
+The app looks for a new version when it starts and every hour. When there is one, an **Update** button appears at the top, outside a fight. Press it to load the new version. The information window shows which version you have.
+</details>
+
+<details>
 <summary><b>It keeps "Looking for chatbox"</b></summary>
 
 Make sure a chat window is open and nothing covers its input line. SusAlert starts when it has found the chat.

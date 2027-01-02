@@ -37,9 +37,11 @@ The tests only use drawn screens. They can't show whether the reader still works
 
 Pushing to `main` is live for all users, so run the tests before it.
 
+`scripts/version.js` has the version, shown in the information window. Raise it with every change of the app that goes online. Every open app looks at this file at the start and each hour (`checkVersion` in `script.js`), so keep the line in this form. With a newer version the Update button appears in the header, but not during a fight, because the countdown is not saved. `getNewVersion` gets the page and its files again without the cache and reloads. Apps from before 2.1.0 don't have this check.
+
 ## Architecture
 
-`index.html` loads `utility.js` (DOM and overlay helpers), `chatreader.js` (chat reading), `plan.js` (steps per group size), then `script.js` (all state and logic). They share one global scope: `utility.js` uses variables declared in `script.js`, such as `chatReader`, `startDate` and `currentTooltip`.
+`index.html` loads `version.js`, `utility.js` (DOM and overlay helpers), `chatreader.js` (chat reading), `plan.js` (steps per group size), then `script.js` (all state and logic). They share one global scope: `utility.js` uses variables declared in `script.js`, such as `chatReader`, `startDate` and `currentTooltip`.
 
 ### Detection loops (`script.js`)
 

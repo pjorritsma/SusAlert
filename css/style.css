@@ -97,6 +97,13 @@ a:hover {
   flex: 1;
 }
 
+/* Only there when a newer version is online */
+#updateButton {
+  flex: none;
+  height: 24px;
+  padding: 0 8px;
+}
+
 #cMaskImage {
   width: 22px;
   height: 22px;
